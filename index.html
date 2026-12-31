@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OneWebs | Web Growth Services</title>
   <meta name="description" content="OneWebs helps your business grow online with SEO, AI SEO, link building and digital PR.">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
       --paper: #F7F3EA;
@@ -18,6 +18,7 @@
       --line: #D9CFBA;
       --white: #FFFDF8;
       --max: 1180px;
+      --ease: cubic-bezier(.22, .61, .36, 1);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -28,6 +29,7 @@
       color: var(--ink);
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     h1, h2, h3 { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; line-height: 1.15; }
@@ -38,9 +40,10 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(247, 243, 234, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(247, 243, 234, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--line);
+      animation: slideDown .8s var(--ease) both;
     }
     .nav {
       display: flex;
@@ -67,8 +70,21 @@
       padding: 10px 14px;
       cursor: pointer;
       border-radius: 6px;
+      position: relative;
+      transition: color .25s;
     }
-    .menu-btn:hover { background: var(--paper-2); }
+    .menu-btn::after {
+      content: "";
+      position: absolute;
+      left: 14px; right: 14px; bottom: 6px;
+      height: 1px;
+      background: var(--terra);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s var(--ease);
+    }
+    .menu-btn:hover { color: var(--green); }
+    .menu-btn:hover::after { transform: scaleX(1); }
     .menu-btn small { font-size: .65rem; margin-left: 4px; opacity: .6; }
     .drop {
       position: absolute;
@@ -80,22 +96,24 @@
       border-radius: 8px;
       padding: 8px;
       list-style: none;
-      box-shadow: 0 12px 30px -12px rgba(31,42,36,.25);
+      box-shadow: 0 16px 36px -14px rgba(31,42,36,.28);
       opacity: 0;
       visibility: hidden;
-      transform: translateY(6px);
-      transition: .2s;
+      transform: translateY(8px) scale(.98);
+      transform-origin: top left;
+      transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
     }
     .menu > li:hover .drop, .menu > li:focus-within .drop {
-      opacity: 1; visibility: visible; transform: translateY(0);
+      opacity: 1; visibility: visible; transform: translateY(0) scale(1);
     }
     .drop a {
       display: block;
       padding: 9px 12px;
       border-radius: 6px;
       font-size: .93rem;
+      transition: background .2s, padding-left .25s var(--ease);
     }
-    .drop a:hover { background: var(--paper-2); color: var(--green); }
+    .drop a:hover { background: var(--paper-2); color: var(--green); padding-left: 18px; }
     .menu a.menu-btn { display: inline-block; }
     .nav-cta {
       background: var(--green);
@@ -104,8 +122,10 @@
       border-radius: 4px;
       font-size: .93rem;
       font-weight: 500;
+      transition: background .25s, transform .25s var(--ease);
     }
-    .nav-cta:hover { background: var(--green-soft); }
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--green-soft); transform: translateY(-2px); }
     .toggle {
       display: none;
       background: none;
@@ -117,10 +137,66 @@
       color: var(--ink);
     }
 
+    /* ---------- BUTTONS ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 24px;
+      border-radius: 4px;
+      font-weight: 500;
+      font-size: .97rem;
+      border: 1px solid var(--green);
+      background: var(--green);
+      color: var(--white);
+      transition: transform .3s var(--ease), background .3s, box-shadow .3s;
+      cursor: pointer;
+      font-family: inherit;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+      transition: left .6s var(--ease);
+    }
+    .btn:hover::before { left: 100%; }
+    .btn:hover { background: var(--green-soft); transform: translateY(-3px); box-shadow: 0 12px 24px -12px rgba(30,77,59,.6); }
+    .btn:active { transform: translateY(-1px); }
+    .btn .arrow { transition: transform .3s var(--ease); }
+    .btn:hover .arrow { transform: translateX(5px); }
+    .btn-ghost { background: transparent; color: var(--green); }
+    .btn-ghost:hover { background: var(--paper-2); box-shadow: none; }
+
     /* ---------- HERO ---------- */
     .hero {
       padding: 110px 0 90px;
       border-bottom: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px; height: 520px;
+      right: -160px; top: -140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,98,45,.14), transparent 70%);
+      animation: drift 14s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 420px; height: 420px;
+      left: -140px; bottom: -180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(30,77,59,.12), transparent 70%);
+      animation: drift 18s ease-in-out infinite reverse;
+      pointer-events: none;
     }
     .eyebrow {
       display: inline-block;
@@ -130,12 +206,28 @@
       color: var(--terra);
       font-weight: 600;
       margin-bottom: 22px;
+      position: relative;
+    }
+    .eyebrow::before {
+      content: "";
+      display: inline-block;
+      width: 0; height: 1px;
+      background: var(--terra);
+      vertical-align: middle;
+      margin-right: 0;
+      animation: lineGrow .9s .2s var(--ease) forwards;
     }
     .hero h1 {
       font-size: clamp(2.6rem, 6vw, 4.6rem);
       max-width: 920px;
       margin-bottom: 28px;
       color: var(--green);
+    }
+    .hero h1 .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: wordUp .9s var(--ease) forwards;
     }
     .hero h1 em { color: var(--terra); }
     .hero-row {
@@ -148,38 +240,31 @@
       font-size: 1.15rem;
       color: var(--muted);
       max-width: 540px;
+      opacity: 0;
+      animation: fadeUp .9s .7s var(--ease) forwards;
     }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 14px 24px;
-      border-radius: 4px;
-      font-weight: 500;
-      font-size: .97rem;
-      border: 1px solid var(--green);
-      background: var(--green);
-      color: var(--white);
-      transition: .2s;
-      cursor: pointer;
-      font-family: inherit;
+    .actions {
+      display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px;
+      opacity: 0;
+      animation: fadeUp .9s .9s var(--ease) forwards;
     }
-    .btn:hover { background: var(--green-soft); }
-    .btn-ghost { background: transparent; color: var(--green); }
-    .btn-ghost:hover { background: var(--paper-2); }
 
     .facts {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       border: 1px solid var(--line);
       background: var(--white);
+      box-shadow: 0 20px 40px -28px rgba(31,42,36,.35);
+      opacity: 0;
+      animation: fadeUp 1s .5s var(--ease) forwards;
     }
     .fact {
       padding: 26px 24px;
       border-bottom: 1px solid var(--line);
       border-right: 1px solid var(--line);
+      transition: background .35s, transform .35s var(--ease);
     }
+    .fact:hover { background: var(--paper); transform: translateY(-3px); }
     .fact:nth-child(2n) { border-right: 0; }
     .fact:nth-last-child(-n+2) { border-bottom: 0; }
     .fact strong {
@@ -216,22 +301,28 @@
       display: grid;
       grid-template-columns: 220px 1fr;
       gap: 40px;
-      padding: 44px 0;
+      padding: 44px 16px;
+      margin: 0 -16px;
       border-top: 1px solid var(--line);
+      border-radius: 6px;
+      transition: background .4s var(--ease), padding .4s var(--ease);
     }
+    .service:hover { background: var(--white); }
     .service:last-child { border-bottom: 1px solid var(--line); }
     .service-title h3 {
       font-size: 1.9rem;
       color: var(--green);
       margin-bottom: 8px;
+      transition: color .3s, transform .4s var(--ease);
+      display: inline-block;
     }
+    .service:hover .service-title h3 { color: var(--terra); transform: translateX(6px); }
     .service-title p { color: var(--muted); font-size: .97rem; }
     .sub-list {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
       column-gap: 36px;
-      row-gap: 0;
     }
     .sub-list li {
       padding: 13px 0;
@@ -240,34 +331,46 @@
       align-items: center;
       gap: 12px;
       font-size: .97rem;
+      transition: transform .35s var(--ease), color .3s;
     }
     .sub-list li::before {
       content: "";
-      width: 6px;
-      height: 6px;
+      width: 6px; height: 6px;
       background: var(--terra);
       border-radius: 50%;
       flex-shrink: 0;
+      transition: transform .35s var(--ease);
     }
+    .sub-list li:hover { transform: translateX(6px); color: var(--green); }
+    .sub-list li:hover::before { transform: scale(1.8); }
 
     /* ---------- APPROACH ---------- */
     .approach { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
     .steps {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 0;
       border: 1px solid var(--line);
       background: var(--white);
+      overflow: hidden;
     }
-    .step { padding: 38px 32px; border-right: 1px solid var(--line); }
+    .step {
+      padding: 38px 32px;
+      border-right: 1px solid var(--line);
+      transition: background .4s var(--ease);
+    }
+    .step:hover { background: var(--paper); }
     .step:last-child { border-right: 0; }
     .step .big {
       font-family: 'Playfair Display', Georgia, serif;
+      font-style: italic;
       font-size: 2.6rem;
       color: var(--terra);
       line-height: 1;
       margin-bottom: 18px;
+      transition: transform .5s var(--ease);
+      display: inline-block;
     }
+    .step:hover .big { transform: translateY(-6px) rotate(-4deg); }
     .step h3 { font-size: 1.4rem; margin-bottom: 10px; color: var(--green); }
     .step p { color: var(--muted); font-size: .97rem; }
 
@@ -293,6 +396,17 @@
       background: var(--green);
       color: var(--paper);
       padding: 110px 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .contact::before {
+      content: "";
+      position: absolute;
+      width: 600px; height: 600px;
+      right: -200px; bottom: -260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,98,45,.22), transparent 70%);
+      animation: drift 16s ease-in-out infinite;
     }
     .contact .section-head .num { color: #E9B38F; border-color: #E9B38F; }
     .contact .section-head h2 { color: var(--white); }
@@ -301,12 +415,15 @@
       display: grid;
       grid-template-columns: 1fr 1.3fr;
       gap: 60px;
+      position: relative;
     }
     .contact-list { list-style: none; }
     .contact-list li {
       padding: 22px 0;
       border-bottom: 1px solid rgba(255,255,255,.18);
+      transition: padding-left .4s var(--ease);
     }
+    .contact-list li:hover { padding-left: 10px; }
     .contact-list small {
       display: block;
       text-transform: uppercase;
@@ -326,6 +443,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 18px 20px;
+      box-shadow: 0 30px 60px -30px rgba(0,0,0,.45);
     }
     .field { display: flex; flex-direction: column; }
     .field.full { grid-column: 1 / -1; }
@@ -337,12 +455,13 @@
       background: var(--white);
       border-radius: 3px;
       color: var(--ink);
+      transition: box-shadow .3s, border-color .3s;
     }
     .field textarea { min-height: 110px; resize: vertical; }
     .field input:focus, .field select:focus, .field textarea:focus {
-      outline: 2px solid var(--terra);
-      outline-offset: -1px;
-      border-color: transparent;
+      outline: none;
+      border-color: var(--terra);
+      box-shadow: 0 0 0 3px rgba(196,98,45,.18);
     }
     form.enquiry .btn { justify-self: start; }
 
@@ -361,11 +480,36 @@
       color: var(--muted);
     }
     .foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot a { transition: color .25s; }
     .foot a:hover { color: var(--green); }
 
-    /* ---------- MOTION ---------- */
-    .fade { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes slideDown { from { transform: translateY(-100%); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes wordUp { to { opacity: 1; transform: none; } }
+    @keyframes fadeUp { to { opacity: 1; transform: none; } }
+    @keyframes lineGrow { to { width: 36px; } }
+    @keyframes drift {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(30px, -20px); }
+    }
+
+    .fade {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .9s var(--ease), transform .9s var(--ease);
+    }
     .fade.show { opacity: 1; transform: none; }
+    .fade.d1 { transition-delay: .1s; }
+    .fade.d2 { transition-delay: .2s; }
+    .fade.d3 { transition-delay: .3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .fade, .hero h1 .word, .hero p.lead, .actions, .facts { opacity: 1; transform: none; }
+    }
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 960px) {
@@ -390,6 +534,7 @@
       }
       .menu.open { display: flex; }
       .menu-btn { width: 100%; text-align: left; }
+      .menu-btn::after { display: none; }
       .drop { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 12px; display: none; min-width: 0; }
       .drop.open { display: block; }
       .nav-cta { text-align: center; margin-top: 8px; }
@@ -455,16 +600,25 @@
   <section class="hero" id="home" style="padding-top:110px;">
     <div class="wrap">
       <span class="eyebrow">Web growth for ambitious businesses</span>
-      <h1>Be found on Google. Be <em>recommended</em> by AI.</h1>
+      <h1>
+        <span class="word" style="animation-delay:.15s">Be</span>
+        <span class="word" style="animation-delay:.25s">found</span>
+        <span class="word" style="animation-delay:.35s">on</span>
+        <span class="word" style="animation-delay:.45s">Google.</span>
+        <span class="word" style="animation-delay:.6s">Be</span>
+        <span class="word" style="animation-delay:.7s"><em>recommended</em></span>
+        <span class="word" style="animation-delay:.8s">by</span>
+        <span class="word" style="animation-delay:.9s">AI.</span>
+      </h1>
       <div class="hero-row">
         <div>
           <p class="lead">OneWebs is a small, focused team helping businesses rank in search, earn trusted links and appear in the answers people now get from AI tools. Clear work, honest reporting, no jargon.</p>
           <div class="actions">
-            <a href="#contact" class="btn">Start a conversation</a>
+            <a href="#contact" class="btn">Start a conversation <span class="arrow">→</span></a>
             <a href="#services" class="btn btn-ghost">View services</a>
           </div>
         </div>
-        <div class="facts fade">
+        <div class="facts">
           <div class="fact"><strong>SEO</strong><span>Fully managed campaigns</span></div>
           <div class="fact"><strong>AI SEO</strong><span>Visibility in AI answers</span></div>
           <div class="fact"><strong>Links</strong><span>Manual, editorial placements</span></div>
@@ -585,7 +739,7 @@
       <div class="fade">
         <span class="num">03 — About</span>
       </div>
-      <div class="fade">
+      <div class="fade d1">
         <h2>Small team. Clear thinking. Real results.</h2>
         <p>OneWebs was founded by <strong>Majid Ishfaq</strong> with one goal: make serious online marketing understandable and worth the investment.</p>
         <p>We believe every business deserves a website that works hard and earns its place in search. So we keep our work transparent, our communication direct and our promises small enough to keep.</p>
@@ -614,13 +768,9 @@
             <small>Phone</small>
             <a href="tel:+3720628315">+372-062-8315</a>
           </li>
-          <li>
-            <small>Owner</small>
-            <span>Majid Ishfaq</span>
-          </li>
         </ul>
 
-        <form class="enquiry fade" id="enquiry">
+        <form class="enquiry fade d1" id="enquiry">
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" type="text" required>
@@ -648,7 +798,7 @@
             <textarea id="message"></textarea>
           </div>
           <div class="field full">
-            <button type="submit" class="btn">Send enquiry</button>
+            <button type="submit" class="btn">Send enquiry <span class="arrow">→</span></button>
           </div>
         </form>
       </div>
@@ -685,7 +835,12 @@
     });
 
     const io = new IntersectionObserver(entries => {
-      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('show'); });
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('show');
+          io.unobserve(e.target);
+        }
+      });
     }, { threshold: 0.12 });
     document.querySelectorAll('.fade').forEach(el => io.observe(el));
 
