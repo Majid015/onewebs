@@ -103,17 +103,34 @@
       transform-origin: top left;
       transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
     }
+    .drop.wide {
+      min-width: 480px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px 8px;
+    }
+    .drop.flags { min-width: 180px; }
     .menu > li:hover .drop, .menu > li:focus-within .drop {
       opacity: 1; visibility: visible; transform: translateY(0) scale(1);
     }
     .drop a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 10px;
       padding: 9px 12px;
       border-radius: 6px;
       font-size: .93rem;
       transition: background .2s, padding-left .25s var(--ease);
     }
     .drop a:hover { background: var(--paper-2); color: var(--green); padding-left: 18px; }
+    .flag {
+      width: 28px;
+      height: 19px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
     .menu a.menu-btn { display: inline-block; }
     .nav-cta {
       background: var(--green);
@@ -214,7 +231,6 @@
       width: 0; height: 1px;
       background: var(--terra);
       vertical-align: middle;
-      margin-right: 0;
       animation: lineGrow .9s .2s var(--ease) forwards;
     }
     .hero h1 {
@@ -248,7 +264,6 @@
       opacity: 0;
       animation: fadeUp .9s .9s var(--ease) forwards;
     }
-
     .facts {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -305,7 +320,7 @@
       margin: 0 -16px;
       border-top: 1px solid var(--line);
       border-radius: 6px;
-      transition: background .4s var(--ease), padding .4s var(--ease);
+      transition: background .4s var(--ease);
     }
     .service:hover { background: var(--white); }
     .service:last-child { border-bottom: 1px solid var(--line); }
@@ -343,6 +358,28 @@
     }
     .sub-list li:hover { transform: translateX(6px); color: var(--green); }
     .sub-list li:hover::before { transform: scale(1.8); }
+
+    /* ---------- INDUSTRIES ---------- */
+    .industries { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      padding: 10px 16px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--paper);
+      font-size: .93rem;
+      transition: transform .3s var(--ease), background .3s, border-color .3s, color .3s;
+    }
+    .chip:hover {
+      transform: translateY(-3px);
+      background: var(--green);
+      border-color: var(--green);
+      color: var(--white);
+    }
 
     /* ---------- APPROACH ---------- */
     .approach { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -432,7 +469,7 @@
       color: #A9C7B8;
       margin-bottom: 4px;
     }
-    .contact-list a, .contact-list span { font-size: 1.1rem; color: var(--white); }
+    .contact-list a { font-size: 1.1rem; color: var(--white); }
     .contact-list a:hover { color: #F2C4A6; }
 
     form.enquiry {
@@ -492,7 +529,6 @@
       0%, 100% { transform: translate(0, 0); }
       50% { transform: translate(30px, -20px); }
     }
-
     .fade {
       opacity: 0;
       transform: translateY(28px);
@@ -500,14 +536,9 @@
     }
     .fade.show { opacity: 1; transform: none; }
     .fade.d1 { transition-delay: .1s; }
-    .fade.d2 { transition-delay: .2s; }
-    .fade.d3 { transition-delay: .3s; }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
+      *, *::before, *::after { animation: none !important; transition: none !important; }
       .fade, .hero h1 .word, .hero p.lead, .actions, .facts { opacity: 1; transform: none; }
     }
 
@@ -535,8 +566,17 @@
       .menu.open { display: flex; }
       .menu-btn { width: 100%; text-align: left; }
       .menu-btn::after { display: none; }
-      .drop { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 12px; display: none; min-width: 0; }
+      .drop {
+        position: static;
+        opacity: 1; visibility: visible; transform: none;
+        box-shadow: none; border: 0;
+        padding: 0 0 0 12px;
+        display: none;
+        min-width: 0;
+      }
+      .drop.wide { display: none; grid-template-columns: 1fr; }
       .drop.open { display: block; }
+      .drop.wide.open { display: grid; }
       .nav-cta { text-align: center; margin-top: 8px; }
     }
     @media (max-width: 560px) {
@@ -567,21 +607,41 @@
         </li>
         <li>
           <button class="menu-btn">Industries<small>▼</small></button>
-          <ul class="drop">
-            <li><a href="#about">Restaurants</a></li>
-            <li><a href="#about">E-commerce</a></li>
-            <li><a href="#about">Education</a></li>
-            <li><a href="#about">Health and Fitness</a></li>
+          <ul class="drop wide">
+            <li><a href="#industries">Fintech</a></li>
+            <li><a href="#industries">SaaS</a></li>
+            <li><a href="#industries">Crypto and forex</a></li>
+            <li><a href="#industries">Finance and investing</a></li>
+            <li><a href="#industries">Insurance</a></li>
+            <li><a href="#industries">HR and recruitment</a></li>
+            <li><a href="#industries">EOR</a></li>
+            <li><a href="#industries">Wedding</a></li>
+            <li><a href="#industries">Casino and Gambling</a></li>
+            <li><a href="#industries">Sports and Betting</a></li>
+            <li><a href="#industries">Law firms and legal</a></li>
+            <li><a href="#industries">eCommerce</a></li>
+            <li><a href="#industries">Health and medical</a></li>
+            <li><a href="#industries">Real estate</a></li>
+            <li><a href="#industries">Consulting</a></li>
+            <li><a href="#industries">Retail and hospitality</a></li>
+            <li><a href="#industries">Travel</a></li>
+            <li><a href="#industries">Automotive</a></li>
+            <li><a href="#industries">Public sector</a></li>
+            <li><a href="#industries">iGaming</a></li>
+            <li><a href="#industries">Home Improvement</a></li>
+            <li><a href="#industries">Lifestyle</a></li>
+            <li><a href="#industries">Food</a></li>
+            <li><a href="#industries">Education</a></li>
           </ul>
         </li>
         <li>
           <button class="menu-btn">Locations<small>▼</small></button>
-          <ul class="drop">
-            <li><a href="#contact">Netherlands</a></li>
-            <li><a href="#contact">Denmark</a></li>
-            <li><a href="#contact">Estonia</a></li>
-            <li><a href="#contact">Finland</a></li>
-            <li><a href="#contact">United Kingdom</a></li>
+          <ul class="drop flags">
+            <li><a href="#contact" aria-label="Pakistan"><img class="flag" src="https://flagcdn.com/w40/pk.png" alt="Pakistan flag"></a></li>
+            <li><a href="#contact" aria-label="United Kingdom"><img class="flag" src="https://flagcdn.com/w40/gb.png" alt="United Kingdom flag"></a></li>
+            <li><a href="#contact" aria-label="United States"><img class="flag" src="https://flagcdn.com/w40/us.png" alt="United States flag"></a></li>
+            <li><a href="#contact" aria-label="United Arab Emirates"><img class="flag" src="https://flagcdn.com/w40/ae.png" alt="UAE flag"></a></li>
+            <li><a href="#contact" aria-label="Estonia"><img class="flag" src="https://flagcdn.com/w40/ee.png" alt="Estonia flag"></a></li>
           </ul>
         </li>
         <li>
@@ -705,11 +765,50 @@
     </div>
   </section>
 
+  <!-- INDUSTRIES -->
+  <section class="industries" id="industries">
+    <div class="wrap">
+      <div class="section-head fade">
+        <span class="num">02 — Industries</span>
+        <div>
+          <h2>Sectors we work in.</h2>
+          <p>Every industry has its own search habits and competitors. We tailor each campaign to the market it serves.</p>
+        </div>
+      </div>
+      <div class="chips fade">
+        <span class="chip">Fintech</span>
+        <span class="chip">SaaS</span>
+        <span class="chip">Crypto and forex</span>
+        <span class="chip">Finance and investing</span>
+        <span class="chip">Insurance</span>
+        <span class="chip">HR and recruitment</span>
+        <span class="chip">EOR</span>
+        <span class="chip">Wedding</span>
+        <span class="chip">Casino and Gambling</span>
+        <span class="chip">Sports and Betting</span>
+        <span class="chip">Law firms and legal</span>
+        <span class="chip">eCommerce</span>
+        <span class="chip">Health and medical</span>
+        <span class="chip">Real estate</span>
+        <span class="chip">Consulting</span>
+        <span class="chip">Retail and hospitality</span>
+        <span class="chip">Travel</span>
+        <span class="chip">Automotive</span>
+        <span class="chip">Public sector</span>
+        <span class="chip">iGaming</span>
+        <span class="chip">Home Improvement</span>
+        <span class="chip">Lifestyle</span>
+        <span class="chip">Food</span>
+        <span class="chip">Education</span>
+      </div>
+    </div>
+  </section>
+
   <!-- APPROACH -->
   <section class="approach" id="approach">
     <div class="wrap">
       <div class="section-head fade">
-        <span class="num">02 — Approach</span>
+        <span class="num">03 — Approach</span>
         <div>
           <h2>A simple process you can follow.</h2>
           <p>No confusing jargon. Just a clear plan, steady progress and reports you can actually read.</p>
@@ -739,7 +838,7 @@
   <section id="about">
     <div class="wrap about-grid">
       <div class="fade">
-        <span class="num">03 — About</span>
+        <span class="num">04 — About</span>
       </div>
       <div class="fade d1">
         <h2>Small team. Clear thinking. Real results.</h2>
@@ -754,7 +853,7 @@
   <section class="contact" id="contact">
     <div class="wrap">
       <div class="section-head fade">
-        <span class="num">04 — Contact</span>
+        <span class="num">05 — Contact</span>
         <div>
           <h2>Let's talk about your website.</h2>
           <p>Send a few details and we will reply within one working day.</p>
@@ -812,6 +911,7 @@
       <span>© 2026 OneWebs. All rights reserved.</span>
       <nav>
         <a href="#services">Services</a>
+        <a href="#industries">Industries</a>
         <a href="#approach">Approach</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
