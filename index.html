@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OneWebs | Fun, Friendly Web Services</title>
-  <meta name="description" content="OneWebs helps your business grow online with SEO, web design, content and more.">
+  <meta name="description" content="OneWebs helps your business grow online with SEO, AI SEO, link building and digital PR.">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -150,6 +150,7 @@
       font-size: 1.3rem;
       cursor: pointer;
       box-shadow: 3px 3px 0 var(--ink);
+      font-family: inherit;
     }
 
     /* ---------- HERO ---------- */
@@ -266,27 +267,50 @@
     }
 
     /* ---------- SERVICES ---------- */
-    .services-grid {
+    .service-groups {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 28px;
     }
-    .service-card {
+    .group {
       background: var(--white);
       border: var(--border);
       border-radius: 22px;
-      padding: 30px 26px;
+      padding: 26px;
       box-shadow: var(--shadow);
+      border-top: 10px solid var(--accent);
       transition: transform .2s;
     }
-    .service-card:hover { transform: translateY(-8px) rotate(-1deg); }
+    .group:hover { transform: translateY(-6px) rotate(-1deg); }
+    .group-head {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 2px dashed var(--ink);
+    }
+    .group-head h3 { font-size: 1.4rem; margin-bottom: 4px; }
+    .group-head p { font-size: .98rem; opacity: .85; }
+    .group ul { list-style: none; }
+    .group li {
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      background: var(--cream);
+      font-weight: 500;
+      transition: background .15s;
+    }
+    .group li:hover { background: var(--yellow); }
+
     .icon {
       width: 70px; height: 70px;
+      min-width: 70px;
       border: var(--border);
       border-radius: 18px;
       display: flex; align-items: center; justify-content: center;
       font-size: 2rem;
-      margin-bottom: 18px;
       box-shadow: 3px 3px 0 var(--ink);
     }
     .c1 { background: var(--yellow); }
@@ -295,8 +319,6 @@
     .c4 { background: var(--orange); }
     .c5 { background: var(--purple); color: var(--white); }
     .c6 { background: var(--yellow); }
-    .service-card h3 { font-size: 1.35rem; margin-bottom: 10px; }
-    .service-card p { font-size: 1rem; }
 
     /* ---------- ABOUT ---------- */
     .about {
@@ -313,6 +335,7 @@
     }
     .about h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 18px; }
     .about p { font-size: 1.1rem; margin-bottom: 14px; }
+    .about .tag { background: var(--yellow); color: var(--ink); }
     .stats {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -369,6 +392,7 @@
       gap: 50px;
       align-items: start;
     }
+    .contact-info h2 { font-size: 2.4rem; margin-bottom: 16px; }
     .contact-info .info-item {
       display: flex;
       gap: 16px;
@@ -380,7 +404,7 @@
       margin-bottom: 18px;
       box-shadow: 4px 4px 0 var(--ink);
     }
-    .contact-info .info-item .icon { margin: 0; width: 56px; height: 56px; font-size: 1.5rem; }
+    .contact-info .info-item .icon { width: 56px; height: 56px; min-width: 56px; font-size: 1.5rem; }
     .contact-info a:hover { text-decoration: underline; }
     .form {
       background: var(--white);
@@ -482,6 +506,7 @@
         box-shadow: 4px 4px 0 var(--ink);
         display: none;
         margin-top: 6px;
+        min-width: 0;
       }
       .dropdown.open { display: block; }
       .nav-cta { display: none; }
@@ -492,6 +517,7 @@
       .stats { grid-template-columns: 1fr; }
       .card-float.two { left: 10px; }
       .mascot { display: none; }
+      .form { padding: 24px; }
     }
   </style>
 </head>
@@ -508,11 +534,10 @@
         <li>
           <button class="nav-link">Services <span class="arrow">▼</span></button>
           <ul class="dropdown">
-            <li><a href="#services">SEO Optimisation</a></li>
-            <li><a href="#services">Web Design</a></li>
-            <li><a href="#services">Content Writing</a></li>
+            <li><a href="#services">SEO</a></li>
+            <li><a href="#services">AI SEO</a></li>
             <li><a href="#services">Link Building</a></li>
-            <li><a href="#services">Social Media</a></li>
+            <li><a href="#services">Digital PR</a></li>
           </ul>
         </li>
         <li>
@@ -549,11 +574,11 @@
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="home" style="padding-top:60px;">
+  <section class="hero" id="home">
     <div>
       <span class="badge">Hello, Web Friends! 👋</span>
       <h1>Make your website <span class="hl">fun to visit</span> and easy to find.</h1>
-      <p>OneWebs is a friendly team that helps businesses get noticed on Google, look amazing online and turn visitors into happy customers.</p>
+      <p>OneWebs is a friendly team that helps businesses get noticed on Google, get recommended by AI tools and turn visitors into happy customers.</p>
       <div class="hero-btns">
         <a href="#contact" class="btn">Get a Free Quote ✨</a>
         <a href="#services" class="btn btn-alt">See Our Services</a>
@@ -565,8 +590,8 @@
       <div class="blob blob-2"></div>
       <div class="blob blob-3"></div>
       <div class="mascot">🤖</div>
-      <div class="card-float one">📈 Traffic Up<small>+120% this month</small></div>
-      <div class="card-float two">⭐ Happy Clients<small>100% smiles</small></div>
+      <div class="card-float one">📈 Traffic Up<small>Growing every month</small></div>
+      <div class="card-float two">⭐ Happy Clients<small>Smiles all around</small></div>
     </div>
   </section>
 
@@ -575,41 +600,86 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="tag">Our Services</span>
-        <h2>Everything your website needs</h2>
-        <p>From the first click to the final sale, we take care of every step so you can focus on your business.</p>
+        <h2>Four ways we help you grow</h2>
+        <p>Pick one service or combine them. We plan every step with you so you always know what is happening.</p>
       </div>
 
-      <div class="services-grid">
-        <div class="service-card reveal">
-          <div class="icon c1">🔍</div>
-          <h3>SEO Optimisation</h3>
-          <p>We help your pages rank higher on Google so the right customers find you first.</p>
+      <div class="service-groups">
+
+        <div class="group reveal" style="--accent: var(--yellow)">
+          <div class="group-head">
+            <div class="icon c1">🔍</div>
+            <div>
+              <h3>SEO</h3>
+              <p>Fully managed SEO campaigns that help your pages rank on Google.</p>
+            </div>
+          </div>
+          <ul>
+            <li>On-page SEO</li>
+            <li>Technical SEO</li>
+            <li>Keyword research</li>
+            <li>Local SEO</li>
+            <li>Off-page SEO</li>
+            <li>International SEO</li>
+            <li>Enterprise SEO</li>
+            <li>SEO consulting</li>
+            <li>White label SEO</li>
+          </ul>
         </div>
-        <div class="service-card reveal">
-          <div class="icon c2">🎨</div>
-          <h3>Web Design</h3>
-          <p>Fast, mobile-friendly and eye-catching websites that look great on every screen.</p>
+
+        <div class="group reveal" style="--accent: var(--pink)">
+          <div class="group-head">
+            <div class="icon c2">🤖</div>
+            <div>
+              <h3>AI SEO</h3>
+              <p>Get cited by ChatGPT, Gemini and AI Overviews.</p>
+            </div>
+          </div>
+          <ul>
+            <li>Listicles</li>
+            <li>AI brand mentions</li>
+            <li>AI visibility audits</li>
+            <li>Keyword research</li>
+          </ul>
         </div>
-        <div class="service-card reveal">
-          <div class="icon c3">✍️</div>
-          <h3>Content Writing</h3>
-          <p>Clear, engaging articles and page copy that answer questions and build trust.</p>
+
+        <div class="group reveal" style="--accent: var(--mint)">
+          <div class="group-head">
+            <div class="icon c3">🔗</div>
+            <div>
+              <h3>Link Building</h3>
+              <p>Manual, editorial links from trusted websites.</p>
+            </div>
+          </div>
+          <ul>
+            <li>Thought leadership</li>
+            <li>Niche edits and link insertions</li>
+            <li>Broken link building</li>
+            <li>Data-driven link building</li>
+            <li>Competitor link building</li>
+            <li>Listicle link building</li>
+            <li>Link reclamation</li>
+            <li>Skyscraper link building</li>
+            <li>White label link building</li>
+          </ul>
         </div>
-        <div class="service-card reveal">
-          <div class="icon c4">🔗</div>
-          <h3>Link Building</h3>
-          <p>Trusted backlinks from relevant websites that boost your authority and rankings.</p>
+
+        <div class="group reveal" style="--accent: var(--orange)">
+          <div class="group-head">
+            <div class="icon c4">📰</div>
+            <div>
+              <h3>Digital PR</h3>
+              <p>Media coverage that puts your brand in front of new people.</p>
+            </div>
+          </div>
+          <ul>
+            <li>Data-led campaigns</li>
+            <li>Expert thought leadership</li>
+            <li>Listicles</li>
+            <li>AI brand mentions</li>
+          </ul>
         </div>
-        <div class="service-card reveal">
-          <div class="icon c5">📱</div>
-          <h3>Social Media</h3>
-          <p>Regular posts and campaigns that keep your audience excited and coming back.</p>
-        </div>
-        <div class="service-card reveal">
-          <div class="icon c6">📊</div>
-          <h3>Monthly Reports</h3>
-          <p>Simple, easy-to-read reports that show exactly what we did and what it achieved.</p>
-        </div>
+
       </div>
     </div>
   </section>
@@ -618,7 +688,7 @@
   <section class="about" id="about">
     <div class="container about-grid">
       <div class="reveal">
-        <span class="tag" style="background:var(--yellow)">About OneWebs</span>
+        <span class="tag">About OneWebs</span>
         <h2>Small team. Big ideas. Real results.</h2>
         <p>OneWebs was started by <strong>Majid Ishfaq</strong> with one simple goal: make powerful online marketing easy to understand and fun to work with.</p>
         <p>We believe every business deserves a website that works hard, looks good and makes its owner smile. That is why we keep things clear, honest and personal.</p>
@@ -647,7 +717,7 @@
         </div>
         <div class="step reveal">
           <h3>Build &amp; Grow</h3>
-          <p>Our team designs, writes and promotes your website to bring in more visitors.</p>
+          <p>Our team optimises, writes and promotes your website to bring in more visitors.</p>
         </div>
         <div class="step reveal">
           <h3>Track &amp; Improve</h3>
@@ -662,7 +732,7 @@
     <div class="container contact-grid">
       <div class="contact-info reveal">
         <span class="tag">Contact Us</span>
-        <h2 style="font-size:2.4rem;margin-bottom:16px;">Let's make your website awesome!</h2>
+        <h2>Let's make your website awesome!</h2>
         <p style="margin-bottom:28px;">Fill out the form or reach us directly. We reply within one working day.</p>
 
         <div class="info-item">
@@ -676,7 +746,7 @@
           <div class="icon c3">📞</div>
           <div>
             <strong>Phone</strong><br>
-            <a href="tel:+37206283155">+372-062-8315</a>
+            <a href="tel:+3720628315">+372-062-8315</a>
           </div>
         </div>
         <div class="info-item">
@@ -707,11 +777,10 @@
           <div>
             <label for="service">Service Needed</label>
             <select id="service">
-              <option>SEO Optimisation</option>
-              <option>Web Design</option>
-              <option>Content Writing</option>
+              <option>SEO</option>
+              <option>AI SEO</option>
               <option>Link Building</option>
-              <option>Social Media</option>
+              <option>Digital PR</option>
               <option>Multiple Services</option>
             </select>
           </div>
@@ -728,7 +797,7 @@
     <div class="footer-grid">
       <div>
         <h4>OneWebs</h4>
-        <p>A friendly web services team helping businesses grow online with SEO, design, content and more.</p>
+        <p>A friendly web services team helping businesses grow online with SEO, AI SEO, link building and digital PR.</p>
       </div>
       <div>
         <h4>Quick Links</h4>
@@ -743,7 +812,7 @@
         <h4>Get in Touch</h4>
         <ul>
           <li><a href="mailto:onewebsltd@gmail.com">onewebsltd@gmail.com</a></li>
-          <li><a href="tel:+37206283155">+372-062-8315</a></li>
+          <li><a href="tel:+3720628315">+372-062-8315</a></li>
         </ul>
       </div>
     </div>
@@ -758,11 +827,10 @@
 
     // Mobile dropdowns
     document.querySelectorAll('.nav-links > li > .nav-link').forEach(btn => {
-      if (!btn.nextElementSibling || !btn.nextElementSibling.classList.contains('dropdown')) return;
+      const dd = btn.nextElementSibling;
+      if (!dd || !dd.classList.contains('dropdown')) return;
       btn.addEventListener('click', () => {
-        if (window.innerWidth <= 800) {
-          btn.nextElementSibling.classList.toggle('open');
-        }
+        if (window.innerWidth <= 800) dd.classList.toggle('open');
       });
     });
 
@@ -779,7 +847,7 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Contact form (demo)
+    // Contact form (demo only: connect to Formspree or similar for real emails)
     document.getElementById('contactForm').addEventListener('submit', e => {
       e.preventDefault();
       alert('Shukriya! Aap ka message mil gaya hai. Hum jald hi aap se rabta karenge. 🎉');
