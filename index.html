@@ -269,7 +269,7 @@
     /* ---------- SERVICES ---------- */
     .service-groups {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 28px;
     }
     .group {
@@ -318,7 +318,6 @@
     .c3 { background: var(--mint); }
     .c4 { background: var(--orange); }
     .c5 { background: var(--purple); color: var(--white); }
-    .c6 { background: var(--yellow); }
 
     /* ---------- ABOUT ---------- */
     .about {
@@ -534,10 +533,10 @@
         <li>
           <button class="nav-link">Services <span class="arrow">▼</span></button>
           <ul class="dropdown">
-            <li><a href="#services">SEO</a></li>
-            <li><a href="#services">AI SEO</a></li>
-            <li><a href="#services">Link Building</a></li>
-            <li><a href="#services">Digital PR</a></li>
+            <li><a href="#seo">SEO</a></li>
+            <li><a href="#ai-seo">AI SEO</a></li>
+            <li><a href="#link-building">Link Building</a></li>
+            <li><a href="#digital-pr">Digital PR</a></li>
           </ul>
         </li>
         <li>
@@ -606,7 +605,7 @@
 
       <div class="service-groups">
 
-        <div class="group reveal" style="--accent: var(--yellow)">
+        <div class="group reveal" id="seo" style="--accent: var(--yellow)">
           <div class="group-head">
             <div class="icon c1">🔍</div>
             <div>
@@ -627,7 +626,7 @@
           </ul>
         </div>
 
-        <div class="group reveal" style="--accent: var(--pink)">
+        <div class="group reveal" id="ai-seo" style="--accent: var(--pink)">
           <div class="group-head">
             <div class="icon c2">🤖</div>
             <div>
@@ -643,12 +642,12 @@
           </ul>
         </div>
 
-        <div class="group reveal" style="--accent: var(--mint)">
+        <div class="group reveal" id="link-building" style="--accent: var(--mint)">
           <div class="group-head">
             <div class="icon c3">🔗</div>
             <div>
               <h3>Link Building</h3>
-              <p>Manual, editorial links from trusted websites.</p>
+              <p>Manual, editorial link building from trusted websites.</p>
             </div>
           </div>
           <ul>
@@ -664,12 +663,12 @@
           </ul>
         </div>
 
-        <div class="group reveal" style="--accent: var(--orange)">
+        <div class="group reveal" id="digital-pr" style="--accent: var(--orange)">
           <div class="group-head">
             <div class="icon c4">📰</div>
             <div>
               <h3>Digital PR</h3>
-              <p>Media coverage that puts your brand in front of new people.</p>
+              <p>Exceptional media coverage that puts your brand in front of new people.</p>
             </div>
           </div>
           <ul>
