@@ -1,412 +1,380 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>OneWebs | Web Growth Services</title>
   <meta name="description" content="OneWebs helps your business grow online with SEO, AI SEO, link building and digital PR.">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    // Apply saved theme before paint to avoid flash
+    (function () {
+      var saved = localStorage.getItem('ow-theme');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', saved || (prefersDark ? 'dark' : 'light'));
+    })();
+  </script>
   <style>
     :root {
-      --bg: #0E0F0C;
-      --bg-2: #161813;
-      --bg-3: #1E211B;
-      --text: #F2F4EE;
-      --muted: #9AA294;
-      --lime: #D4FF3A;
-      --lime-dim: rgba(212,255,58,.12);
-      --line: #2A2E26;
-      --max: 1240px;
-      --ease: cubic-bezier(.16, 1, .3, 1);
+      --bg: #F4F6FB;
+      --surface: #FFFFFF;
+      --surface-2: #EEF2FA;
+      --text: #111827;
+      --muted: #5B6478;
+      --border: #E2E7F1;
+      --primary: #5B5BF6;
+      --primary-ink: #FFFFFF;
+      --accent-1: #FFE7A8;
+      --accent-2: #C9F5E3;
+      --accent-3: #FFD3E4;
+      --accent-4: #D6E4FF;
+      --shadow: 0 10px 30px -12px rgba(17,24,39,.18);
+      --radius: 24px;
+      --max: 1200px;
+      --ease: cubic-bezier(.2,.8,.2,1);
     }
+
+    [data-theme="dark"] {
+      --bg: #0B0D14;
+      --surface: #151822;
+      --surface-2: #1C2030;
+      --text: #EEF1F8;
+      --muted: #9AA3B8;
+      --border: #262B3B;
+      --primary: #8B8BFF;
+      --primary-ink: #0B0D14;
+      --accent-1: #3A3320;
+      --accent-2: #17302A;
+      --accent-3: #3A1E2A;
+      --accent-4: #1B2A44;
+      --shadow: 0 10px 30px -12px rgba(0,0,0,.6);
+    }
+
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-family: 'Manrope', system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      transition: background .4s var(--ease), color .4s var(--ease);
     }
     a { color: inherit; text-decoration: none; }
-    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 28px; }
-    .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; }
-    .lime { color: var(--lime); }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+    h1, h2, h3 { letter-spacing: -0.03em; line-height: 1.1; font-weight: 800; }
 
     /* ---------- LOGO ---------- */
-    .logo { display: inline-flex; align-items: center; gap: 10px; }
-    .logo-mark { width: 30px; height: 30px; }
-    .logo-mark .bar { transform-origin: bottom; animation: bars 2.4s var(--ease) infinite; }
-    .logo-mark .bar:nth-child(2) { animation-delay: .2s; }
-    .logo-mark .bar:nth-child(3) { animation-delay: .4s; }
-    .logo-text { font-weight: 700; font-size: 1.2rem; letter-spacing: -0.02em; }
-    .logo-text span { color: var(--lime); }
+    .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: -0.02em; }
+    .logo-mark { width: 34px; height: 34px; border-radius: 10px; background: var(--primary); display: grid; place-items: center; }
+    .logo-mark svg { width: 20px; height: 20px; }
+    .logo-mark path { stroke: var(--primary-ink); }
+    .logo-mark .dot { fill: var(--accent-1); }
+    .logo-mark .ring { transform-origin: center; animation: spin 10s linear infinite; }
 
     /* ---------- HEADER ---------- */
     header {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 60;
-      transition: background .4s, border-color .4s;
-      border-bottom: 1px solid transparent;
+      position: sticky; top: 14px; z-index: 60;
+      margin: 14px auto 0;
+      max-width: var(--max);
+      padding: 0 14px;
     }
-    header.scrolled {
-      background: rgba(14,15,12,.86);
-      backdrop-filter: blur(14px);
-      border-bottom-color: var(--line);
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px; padding: 0 12px 0 20px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
     .menu { display: flex; align-items: center; gap: 2px; list-style: none; }
     .menu > li { position: relative; }
     .menu-btn {
       background: none; border: 0; font: inherit; color: var(--muted);
-      padding: 10px 14px; cursor: pointer; transition: color .25s;
+      padding: 10px 14px; border-radius: 999px; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
+      transition: color .25s, background .25s;
     }
-    .menu-btn:hover, .menu > li:hover > .menu-btn { color: var(--text); }
-    .menu-btn .caret { font-size: .6rem; transition: transform .3s var(--ease); }
+    .menu-btn:hover, .menu > li:hover > .menu-btn { color: var(--text); background: var(--surface-2); }
+    .caret { font-size: .6rem; transition: transform .3s var(--ease); }
     .menu > li:hover .caret { transform: rotate(180deg); }
     .drop {
-      position: absolute; top: calc(100% + 6px); left: 0;
-      min-width: 240px;
-      background: var(--bg-2);
-      border: 1px solid var(--line);
-      padding: 8px;
-      list-style: none;
-      opacity: 0; visibility: hidden;
-      transform: translateY(10px);
-      transition: opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+      position: absolute; top: calc(100% + 12px); left: 0; min-width: 230px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 8px; list-style: none; box-shadow: var(--shadow);
+      opacity: 0; visibility: hidden; transform: translateY(8px) scale(.98);
+      transform-origin: top left;
+      transition: opacity .25s var(--ease), transform .25s var(--ease), visibility .25s;
     }
-    .drop.wide { min-width: 500px; display: grid; grid-template-columns: 1fr 1fr; gap: 0 6px; }
+    .drop.wide { min-width: 500px; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 6px; }
     .drop.flags { min-width: 200px; }
     .menu > li:hover .drop, .menu > li:focus-within .drop { opacity: 1; visibility: visible; transform: none; }
     .drop a {
       display: flex; align-items: center; gap: 10px;
-      padding: 9px 12px; font-size: .92rem; color: var(--muted);
+      padding: 9px 12px; border-radius: 12px; font-size: .92rem; color: var(--muted);
       transition: background .2s, color .2s;
     }
-    .drop a:hover { background: var(--bg-3); color: var(--lime); }
-    .flag { width: 28px; height: 19px; object-fit: cover; border-radius: 2px; }
+    .drop a:hover { background: var(--surface-2); color: var(--primary); }
+    .flag { width: 28px; height: 19px; object-fit: cover; border-radius: 4px; }
+
+    .right { display: flex; align-items: center; gap: 8px; }
+    .theme-btn {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); cursor: pointer; display: grid; place-items: center;
+      transition: transform .4s var(--ease), background .3s;
+    }
+    .theme-btn:hover { transform: rotate(20deg); }
+    .theme-btn svg { width: 18px; height: 18px; }
+    .theme-btn .moon { display: none; }
+    [data-theme="dark"] .theme-btn .sun { display: none; }
+    [data-theme="dark"] .theme-btn .moon { display: block; }
+
     .nav-cta {
-      background: var(--lime); color: var(--bg) !important;
-      padding: 11px 20px; font-weight: 600; font-size: .92rem;
+      background: var(--primary); color: var(--primary-ink) !important;
+      padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: .92rem;
       transition: transform .3s var(--ease), box-shadow .3s;
     }
-    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -10px rgba(212,255,58,.6); }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -10px var(--primary); }
     .toggle {
-      display: none; background: none; border: 1px solid var(--line);
-      color: var(--text); padding: 8px 12px; font-size: 1.1rem; cursor: pointer;
+      display: none; background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); width: 42px; height: 42px; border-radius: 50%; cursor: pointer; font-size: 1rem;
     }
 
     /* ---------- BUTTONS ---------- */
     .btn {
-      display: inline-flex; align-items: center; gap: 12px;
-      padding: 16px 26px; font-weight: 600; font-size: .98rem;
-      background: var(--lime); color: var(--bg);
-      border: 1px solid var(--lime);
-      transition: transform .35s var(--ease), background .3s, color .3s;
-      position: relative; overflow: hidden; cursor: pointer; font-family: inherit;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 15px 26px; border-radius: 999px;
+      background: var(--primary); color: var(--primary-ink);
+      font-weight: 700; font-size: .98rem; font-family: inherit; border: 0; cursor: pointer;
+      transition: transform .35s var(--ease), box-shadow .35s;
+      box-shadow: 0 10px 22px -10px var(--primary);
     }
-    .btn:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -12px rgba(212,255,58,.55); }
-    .btn .arr { transition: transform .4s var(--ease); }
-    .btn:hover .arr { transform: translateX(6px); }
-    .btn-line { background: transparent; color: var(--text); border-color: var(--line); }
-    .btn-line:hover { border-color: var(--lime); color: var(--lime); box-shadow: none; }
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -10px var(--primary); }
+    .btn .arr { transition: transform .35s var(--ease); }
+    .btn:hover .arr { transform: translateX(4px); }
+    .btn-soft { background: var(--surface); color: var(--text); border: 1px solid var(--border); box-shadow: none; }
+    .btn-soft:hover { box-shadow: var(--shadow); }
 
-    /* ---------- HERO ---------- */
-    .hero {
-      min-height: 100vh;
-      padding: 150px 0 80px;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      border-bottom: 1px solid var(--line);
-      overflow: hidden;
-    }
-    .hero-grid-bg {
-      position: absolute; inset: 0;
-      background-image:
-        linear-gradient(var(--line) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line) 1px, transparent 1px);
-      background-size: 80px 80px;
-      mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 70%);
-      opacity: .45;
-      animation: gridShift 30s linear infinite;
-    }
-    .hero-inner { position: relative; }
-    .hero .kicker { color: var(--lime); display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px; }
-    .hero .kicker::before {
-      content: ""; width: 8px; height: 8px; border-radius: 50%;
-      background: var(--lime); box-shadow: 0 0 0 0 rgba(212,255,58,.6);
-      animation: ping 2s infinite;
-    }
-    .hero h1 {
-      font-size: clamp(3rem, 9vw, 8.4rem);
-      line-height: .92;
-      letter-spacing: -0.045em;
-      font-weight: 700;
-    }
-    .hero h1 .line { display: block; overflow: hidden; }
-    .hero h1 .line span { display: inline-block; transform: translateY(105%); animation: rise 1s var(--ease) forwards; }
-    .hero h1 .line:nth-child(2) span { animation-delay: .12s; }
-    .hero h1 .line:nth-child(3) span { animation-delay: .24s; }
-    .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--lime); }
-    .hero-foot {
+    /* ---------- HERO (bento) ---------- */
+    .hero { padding: 70px 0 40px; }
+    .bento {
       display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 40px;
-      align-items: end;
-      margin-top: 56px;
-      opacity: 0;
-      animation: fadeIn 1s .6s var(--ease) forwards;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
     }
-    .hero-foot p { color: var(--muted); font-size: 1.12rem; max-width: 560px; }
-    .hero-foot .actions { display: flex; gap: 12px; flex-wrap: wrap; }
-    .scroll-hint {
-      position: absolute; bottom: 28px; left: 28px;
-      display: flex; align-items: center; gap: 10px; color: var(--muted);
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+      transition: transform .5s var(--ease), box-shadow .5s var(--ease);
     }
-    .scroll-hint i { width: 1px; height: 40px; background: var(--line); position: relative; overflow: hidden; }
-    .scroll-hint i::after {
-      content: ""; position: absolute; top: -40px; left: 0; width: 1px; height: 40px;
-      background: var(--lime); animation: scrollLine 2s infinite;
-    }
+    .card:hover { transform: translateY(-4px); }
+    .pop { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+    .pop.show { opacity: 1; transform: none; }
+    .pop.d1 { transition-delay: .08s; }
+    .pop.d2 { transition-delay: .16s; }
+    .pop.d3 { transition-delay: .24s; }
+    .pop.d4 { transition-delay: .32s; }
 
-    /* ---------- MARQUEE ---------- */
-    .marquee { border-bottom: 1px solid var(--line); overflow: hidden; background: var(--lime); color: var(--bg); }
-    .marquee-track { display: flex; width: max-content; animation: marquee 30s linear infinite; }
-    .marquee-track span {
-      font-family: 'JetBrains Mono', monospace; font-weight: 500;
-      text-transform: uppercase; letter-spacing: .08em;
-      padding: 16px 28px; white-space: nowrap; font-size: .9rem;
+    .hero-main { grid-column: span 8; padding: 56px 48px; min-height: 340px; display: flex; flex-direction: column; justify-content: space-between; }
+    .hero-main h1 { font-size: clamp(2.4rem, 5.4vw, 4.2rem); max-width: 720px; }
+    .hero-main h1 .hl { background: var(--accent-2); padding: 0 .15em; border-radius: 12px; color: var(--text); }
+    .hero-main p { color: var(--muted); font-size: 1.1rem; max-width: 560px; margin-top: 20px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .hero-side { grid-column: span 4; display: grid; gap: 18px; }
+    .hero-blob {
+      border-radius: var(--radius); padding: 28px;
+      background: var(--accent-3);
+      color: var(--text); min-height: 160px;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .marquee-track span::after { content: "✳"; margin-left: 56px; }
+    .hero-blob .big { font-size: 3rem; font-weight: 800; letter-spacing: -0.04em; }
+    .hero-blob small { color: var(--muted); font-size: .95rem; }
+    .float { animation: float 6s ease-in-out infinite; }
 
-    /* ---------- SECTIONS ---------- */
-    section { padding: 130px 0; position: relative; }
-    .sec-label { display: flex; align-items: center; gap: 14px; color: var(--muted); margin-bottom: 26px; }
-    .sec-label b { color: var(--lime); font-weight: 500; }
-    .sec-label::after { content: ""; flex: 0 0 60px; height: 1px; background: var(--line); }
-    .sec-title {
-      font-size: clamp(2.3rem, 5vw, 4.2rem);
-      letter-spacing: -0.04em; line-height: 1.02; font-weight: 600; max-width: 980px;
+    /* ---------- SECTION HEAD ---------- */
+    section { padding: 60px 0; }
+    .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 30px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: .82rem; font-weight: 700;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      margin-bottom: 14px;
     }
-    .sec-title em { font-style: normal; color: var(--lime); }
-    .sec-lead { color: var(--muted); font-size: 1.1rem; max-width: 560px; margin-top: 22px; }
+    .pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .sec-head h2 { font-size: clamp(2rem, 4vw, 3rem); }
+    .sec-head p { color: var(--muted); max-width: 460px; margin-top: 10px; }
 
     /* ---------- SERVICES ---------- */
-    .services { background: var(--bg-2); }
-    .svc-list { margin-top: 70px; border-top: 1px solid var(--line); }
-    .svc {
-      display: grid;
-      grid-template-columns: 90px 1fr 1.4fr;
-      gap: 30px;
-      padding: 40px 0;
-      border-bottom: 1px solid var(--line);
-      position: relative;
-      transition: padding .5s var(--ease);
+    .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .svc { display: flex; flex-direction: column; gap: 18px; }
+    .svc-top { display: flex; align-items: center; justify-content: space-between; }
+    .svc-ico {
+      width: 52px; height: 52px; border-radius: 16px;
+      display: grid; place-items: center; font-size: 1.5rem;
+      transition: transform .5s var(--ease);
     }
-    .svc::before {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 0;
-      background: var(--lime-dim);
-      transition: width .6s var(--ease);
-      z-index: -1;
+    .svc:hover .svc-ico { transform: rotate(-8deg) scale(1.08); }
+    .svc h3 { font-size: 1.7rem; }
+    .svc > p { color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+    .chips span {
+      padding: 7px 13px; border-radius: 999px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: .88rem; font-weight: 600; color: var(--text);
+      transition: background .25s, color .25s, transform .25s var(--ease);
     }
-    .svc:hover { padding-left: 24px; }
-    .svc:hover::before { width: 100%; }
-    .svc-no { font-family: 'JetBrains Mono', monospace; color: var(--lime); font-size: .9rem; padding-top: 10px; }
-    .svc h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); letter-spacing: -0.03em; font-weight: 600; line-height: 1.1; }
-    .svc p { color: var(--muted); margin-top: 12px; max-width: 360px; }
-    .svc ul { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 26px; align-self: start; }
-    .svc li {
-      padding: 10px 0; border-bottom: 1px dashed var(--line);
-      font-size: .95rem; color: #CFD5C9;
-      display: flex; justify-content: space-between; align-items: center;
-      transition: color .3s, padding-left .4s var(--ease);
-    }
-    .svc li::after { content: "→"; color: var(--lime); opacity: 0; transform: translateX(-8px); transition: .35s var(--ease); }
-    .svc li:hover { color: var(--lime); padding-left: 8px; }
-    .svc li:hover::after { opacity: 1; transform: none; }
+    .chips span:hover { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); transform: translateY(-2px); }
+    .c-yellow { background: var(--accent-1); }
+    .c-green { background: var(--accent-2); }
+    .c-pink { background: var(--accent-3); }
+    .c-blue { background: var(--accent-4); }
 
     /* ---------- INDUSTRIES ---------- */
-    .ind-wrap { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
-    .ind-side { position: sticky; top: 120px; }
-    .ind-side p { color: var(--muted); margin-top: 22px; }
-    .ind-count { font-size: 6rem; font-weight: 700; color: var(--lime); letter-spacing: -0.05em; line-height: 1; margin-top: 40px; }
-    .ind-count small { display: block; font-size: .9rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; margin-top: 8px; font-weight: 400; }
-    .ind-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      border-top: 1px solid var(--line); border-left: 1px solid var(--line);
-    }
+    .ind-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .ind {
-      display: flex; align-items: center; gap: 14px;
-      padding: 22px 20px;
-      border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
-      font-size: .97rem;
-      position: relative; overflow: hidden;
-      transition: color .4s var(--ease), background .4s var(--ease);
+      display: flex; align-items: center; gap: 12px;
+      padding: 16px 16px; border-radius: 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-weight: 600; font-size: .95rem;
+      transition: transform .35s var(--ease), background .3s, border-color .3s, box-shadow .35s;
     }
-    .ind::before {
-      content: ""; position: absolute; inset: 0;
-      background: var(--lime);
-      transform: scaleY(0); transform-origin: bottom;
-      transition: transform .5s var(--ease);
-      z-index: 0;
-    }
-    .ind:hover::before { transform: scaleY(1); }
-    .ind:hover { color: var(--bg); }
-    .ind > * { position: relative; z-index: 1; }
+    .ind:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--primary); }
     .ind-ico {
-      width: 36px; height: 36px; flex-shrink: 0;
-      display: grid; place-items: center;
-      border: 1px solid var(--line);
-      color: var(--lime);
-      transition: transform .5s var(--ease), border-color .3s, color .3s;
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: grid; place-items: center; background: var(--surface-2); color: var(--primary);
+      transition: transform .4s var(--ease), background .3s, color .3s;
     }
-    .ind-ico svg { width: 18px; height: 18px; }
-    .ind:hover .ind-ico { transform: rotate(-12deg); border-color: var(--bg); color: var(--bg); }
+    .ind:hover .ind-ico { background: var(--primary); color: var(--primary-ink); transform: rotate(-8deg); }
+    .ind-ico svg { width: 20px; height: 20px; }
 
     /* ---------- APPROACH ---------- */
-    .approach { background: var(--bg); }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin-top: 70px; }
-    .step { padding: 40px 34px 40px 0; border-top: 2px solid var(--line); position: relative; transition: border-color .5s; }
-    .step::before {
-      content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: 0;
-      background: var(--lime); transition: width 1s var(--ease);
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { padding: 32px; }
+    .step-num {
+      width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+      font-weight: 800; background: var(--primary); color: var(--primary-ink);
+      margin-bottom: 22px;
     }
-    .step.show::before { width: 100%; }
-    .step-n { font-family: 'JetBrains Mono', monospace; color: var(--lime); font-size: .85rem; }
-    .step h3 { font-size: 1.9rem; margin: 18px 0 12px; letter-spacing: -0.03em; font-weight: 600; }
-    .step p { color: var(--muted); max-width: 300px; }
+    .step h3 { font-size: 1.45rem; margin-bottom: 10px; }
+    .step p { color: var(--muted); }
+    .progress { margin-top: 22px; height: 8px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .progress span { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--primary); transition: width 1.4s var(--ease); }
+    .step.show .progress span { width: var(--w); }
 
     /* ---------- ABOUT ---------- */
-    .about { background: var(--bg-2); border-top: 1px solid var(--line); }
-    .about-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 80px; align-items: center; }
-    .about .big-quote {
-      font-size: clamp(1.8rem, 3.6vw, 2.9rem);
-      letter-spacing: -0.03em; line-height: 1.2; font-weight: 500;
-    }
-    .about .big-quote em { color: var(--lime); font-style: normal; }
-    .about-side p { color: var(--muted); margin-bottom: 18px; font-size: 1.02rem; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .about-main { padding: 48px; background: var(--primary); color: var(--primary-ink); border-color: transparent; }
+    .about-main h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+    .about-main p { margin-top: 18px; opacity: .92; font-size: 1.05rem; }
+    .about-side { display: grid; gap: 18px; }
+    .about-side .card p { color: var(--muted); }
     .about-side strong { color: var(--text); }
-    .sign {
-      margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line);
-      font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: var(--lime);
+    .who { display: flex; align-items: center; gap: 14px; margin-top: 10px; }
+    .avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: var(--accent-1); color: var(--text);
+      display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
     }
 
     /* ---------- CONTACT ---------- */
-    .contact { background: var(--bg); border-top: 1px solid var(--line); }
-    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 80px; }
-    .contact-big {
-      font-size: clamp(3rem, 7vw, 6rem);
-      letter-spacing: -0.05em; line-height: .95; font-weight: 700;
-    }
-    .contact-big a { display: inline-block; position: relative; }
-    .contact-big a::after {
-      content: ""; position: absolute; left: 0; bottom: .05em; height: 4px; width: 100%;
-      background: var(--lime); transform: scaleX(0); transform-origin: left;
-      transition: transform .6s var(--ease);
-    }
-    .contact-big a:hover::after { transform: scaleX(1); }
-    .contact-meta { margin-top: 44px; display: grid; gap: 18px; }
-    .contact-meta div { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-    .contact-meta span { color: var(--muted); }
-    .contact-meta a { color: var(--text); }
-    .contact-meta a:hover { color: var(--lime); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 18px; }
+    .contact-info { display: grid; gap: 18px; align-content: start; }
+    .info-row { display: flex; align-items: center; gap: 16px; }
+    .info-row .ico { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--accent-2); font-size: 1.2rem; }
+    .info-row small { display: block; color: var(--muted); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .info-row a, .info-row strong { font-weight: 700; font-size: 1.05rem; }
+    .info-row a:hover { color: var(--primary); }
+    .contact-info .card { padding: 26px; }
 
-    form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 24px; }
-    .field { position: relative; display: flex; flex-direction: column; }
+    form.enquiry { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 36px; }
+    .field { display: flex; flex-direction: column; }
     .field.full { grid-column: 1 / -1; }
-    .field label { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-bottom: 8px; }
-    .field label .req { color: var(--lime); }
+    .field label { font-size: .88rem; font-weight: 700; margin-bottom: 7px; color: var(--text); }
+    .field label .req { color: var(--primary); }
     .field input, .field select, .field textarea {
       font: inherit; color: var(--text);
-      background: transparent; border: 0; border-bottom: 1px solid var(--line);
-      padding: 10px 0; font-size: 1.05rem;
-      transition: border-color .4s, background .3s;
-      border-radius: 0;
+      background: var(--surface-2); border: 1px solid transparent;
+      border-radius: 14px; padding: 13px 15px;
+      transition: border-color .3s, box-shadow .3s, background .3s;
     }
-    .field select option { background: var(--bg-2); color: var(--text); }
-    .field textarea { min-height: 100px; resize: vertical; }
-    .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-bottom-color: var(--lime); }
-    .field::after {
-      content: ""; position: absolute; left: 0; bottom: 0; height: 1px; width: 0;
-      background: var(--lime); transition: width .6s var(--ease); pointer-events: none;
+    .field select option { background: var(--surface); color: var(--text); }
+    .field textarea { min-height: 120px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none; border-color: var(--primary); background: var(--surface);
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
     }
-    .field:focus-within::after { width: 100%; }
-    .field.invalid input, .field.invalid select, .field.invalid textarea { border-bottom-color: #FF6B5B; }
-    .err { font-size: .8rem; color: #FF6B5B; margin-top: 6px; display: none; }
+    .field.invalid input, .field.invalid select, .field.invalid textarea { border-color: #E5484D; }
+    .err { font-size: .82rem; color: #E5484D; margin-top: 6px; display: none; }
     .field.invalid .err { display: block; }
-    .form-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px; }
-    .form-foot small { color: var(--muted); max-width: 340px; font-size: .85rem; }
+    .form-foot { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .form-foot small { color: var(--muted); font-size: .85rem; max-width: 340px; }
     .sent {
-      display: none; grid-column: 1 / -1; padding: 16px 18px;
-      background: var(--lime-dim); border: 1px solid var(--lime); color: var(--lime);
+      display: none; grid-column: 1 / -1; padding: 16px 18px; border-radius: 14px;
+      background: var(--accent-2); color: #0E4E3A; font-weight: 600;
     }
-    .sent.show { display: block; animation: fadeIn .6s var(--ease) both; }
+    [data-theme="dark"] .sent { color: var(--text); }
+    .sent.show { display: block; animation: fadeIn .5s var(--ease) both; }
 
     /* ---------- FOOTER ---------- */
-    footer { border-top: 1px solid var(--line); padding: 40px 0; background: var(--bg-2); }
-    .foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .9rem; }
-    .foot nav { display: flex; gap: 22px; flex-wrap: wrap; }
-    .foot a:hover { color: var(--lime); }
+    footer { padding: 30px 0 50px; }
+    .foot {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+      padding: 22px 28px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted); font-size: .9rem;
+    }
+    .foot nav { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot a:hover { color: var(--primary); }
 
-    /* ---------- REVEAL ---------- */
-    .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
-    .reveal.show { opacity: 1; transform: none; }
-    .reveal.d1 { transition-delay: .1s; }
-    .reveal.d2 { transition-delay: .2s; }
-
-    /* ---------- KEYFRAMES ---------- */
-    @keyframes rise { to { transform: none; } }
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes fadeIn { to { opacity: 1; transform: none; } }
-    @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(212,255,58,.6); } 80%,100% { box-shadow: 0 0 0 10px rgba(212,255,58,0); } }
-    @keyframes gridShift { to { background-position: 80px 80px; } }
-    @keyframes marquee { to { transform: translateX(-50%); } }
-    @keyframes bars { 0%,100% { transform: scaleY(.6); } 50% { transform: scaleY(1); } }
-    @keyframes scrollLine { 0% { top: -40px; } 100% { top: 40px; } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal, .hero h1 .line span, .hero-foot { opacity: 1; transform: none; }
-      .hero h1 .line span { transform: none; }
+      .pop { opacity: 1; transform: none; }
+      .step.show .progress span { width: var(--w); }
     }
 
     /* ---------- RESPONSIVE ---------- */
     @media (max-width: 1000px) {
-      .svc { grid-template-columns: 60px 1fr; }
-      .svc ul { grid-column: 2; grid-template-columns: 1fr; }
-      .ind-wrap, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 50px; }
-      .ind-side { position: static; }
+      .hero-main, .hero-side { grid-column: span 12; }
+      .ind-grid { grid-template-columns: repeat(3, 1fr); }
       .steps { grid-template-columns: 1fr; }
-      .step { padding-right: 0; }
-      .hero-foot { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
     }
     @media (max-width: 860px) {
       .toggle { display: block; }
       .menu {
-        position: absolute; top: 76px; left: 0; right: 0;
-        background: var(--bg-2); flex-direction: column; align-items: stretch;
-        padding: 14px 28px 26px; border-bottom: 1px solid var(--line);
+        position: absolute; top: calc(100% + 10px); left: 14px; right: 14px;
+        background: var(--surface); border: 1px solid var(--border); border-radius: 24px;
+        flex-direction: column; align-items: stretch; padding: 14px; box-shadow: var(--shadow);
         display: none;
       }
       .menu.open { display: flex; }
-      .menu-btn { width: 100%; }
-      .drop { position: static; opacity: 1; visibility: visible; transform: none; border: 0; padding: 0 0 0 14px; display: none; min-width: 0; background: transparent; }
+      header { position: sticky; }
+      .menu-btn { width: 100%; border-radius: 14px; }
+      .drop { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; background: transparent; padding: 0 0 0 12px; display: none; min-width: 0; }
       .drop.wide { grid-template-columns: 1fr; }
       .drop.open { display: block; }
-      .caret { display: inline; }
-      .nav-cta { text-align: center; margin-top: 8px; }
-      .ind-grid { grid-template-columns: 1fr 1fr; }
+      .nav-cta { text-align: center; }
+      .toggle-wrap { order: 0; }
     }
     @media (max-width: 600px) {
-      section { padding: 90px 0; }
+      .svc-grid, .steps { grid-template-columns: 1fr; }
+      .ind-grid { grid-template-columns: 1fr 1fr; }
+      .hero-main { padding: 36px 26px; }
+      form.enquiry { grid-template-columns: 1fr; padding: 24px; }
+      .foot { border-radius: 24px; }
+    }
+    @media (max-width: 420px) {
       .ind-grid { grid-template-columns: 1fr; }
-      form.enquiry { grid-template-columns: 1fr; }
-      .hero { padding-top: 120px; }
-      .contact-meta div { flex-direction: column; gap: 4px; }
     }
   </style>
 </head>
@@ -414,44 +382,52 @@
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
-      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1 0 7H7z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 14l3-3 2 2 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></symbol>
-      <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.2"/></symbol>
-      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-7-7 18-2.5-7.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15v-3l2-5h12l2 5v3zM4 15v3h3v-2M20 15v3h-3v-2" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v9M9 10v9M15 10v9M19 10v9M3 19h18" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1h-4l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.5 5.5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 1-1.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-cutlery" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 21V3c-2 1-3 3-3 6s1 4 3 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5 4.5 8 4.5 12 6.5c4-2 7-2 9-1v13c-2-1-5-1-9 1-4-2-7-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 10h18" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.5-8A6 6 0 0 1 18 11a3.5 3.5 0 0 1 0 7H7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 14l3-3 2 2 3-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 19c.6-3 3-4.5 6-4.5s5.4 1.5 6 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.5 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.5-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-dice" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+      <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.5v17M3.5 12h17" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6a2.5 2.5 0 0 0 5 0zM19 7l-2.5 6a2.5 2.5 0 0 0 5 0z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M9 4h6v5h5v6h-5v5H9v-5H4V9h5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-house" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9l1.5-5h13L20 9M4 9h16v11H4zM9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M3 13l18-7-7 18-2.5-7.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 15v-3l2-5h12l2 5v3zM4 15v3h3v-2M20 15v3h-3v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M3 9l9-5 9 5M5 10v9M9 10v9M15 10v9M19 10v9M3 19h18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1a3 3 0 0 1-5 2l-1-1h-4l-1 1a3 3 0 0 1-5-2v-1a4 4 0 0 1 4-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 4.5 5.5l-8 8a2 2 0 0 1-3-3l8-8a4 4 0 0 1-1.5-2.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-cutlery" viewBox="0 0 24 24"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M17 21V3c-2 1-3 3-3 6s1 4 3 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5.5C5 4.5 8 4.5 12 6.5c4-2 7-2 9-1v13c-2-1-5-1-9 1-4-2-7-2-9-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2 1.5a11 11 0 0 0 5.5 5.5L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
-  <header id="top">
-    <div class="wrap nav">
+  <header>
+    <nav class="nav">
       <a href="#home" class="logo" aria-label="OneWebs home">
-        <svg class="logo-mark" viewBox="0 0 30 30" aria-hidden="true">
-          <rect class="bar" x="3" y="16" width="6" height="11" fill="#D4FF3A"/>
-          <rect class="bar" x="12" y="9" width="6" height="18" fill="#D4FF3A"/>
-          <rect class="bar" x="21" y="3" width="6" height="24" fill="#D4FF3A"/>
-        </svg>
-        <span class="logo-text">One<span>Webs</span></span>
+        <span class="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 16c0-4 3-7 8-7s8 3 8 7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle class="dot" cx="12" cy="16" r="2.4" stroke="none"/>
+          </svg>
+        </span>
+        OneWebs
       </a>
+
       <button class="toggle" id="toggle" aria-label="Open menu">☰</button>
+
       <ul class="menu" id="menu">
         <li>
           <button class="menu-btn">Services <span class="caret">▼</span></button>
@@ -512,108 +488,99 @@
         <li><a href="#about" class="menu-btn">About</a></li>
         <li><a href="#contact" class="menu-btn nav-cta">Contact</a></li>
       </ul>
-    </div>
+
+      <div class="right">
+        <button class="theme-btn" id="themeBtn" aria-label="Toggle dark mode">
+          <svg class="sun"><use href="#i-sun"/></svg>
+          <svg class="moon"><use href="#i-moon"/></svg>
+        </button>
+      </div>
+    </nav>
   </header>
 
   <!-- HERO -->
-  <section class="hero" id="home" style="padding-bottom:80px;">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
-    <div class="wrap hero-inner">
-      <span class="mono kicker">Web growth · Search · AI visibility</span>
-      <h1>
-        <span class="line"><span>Get found</span></span>
-        <span class="line"><span>on Google.</span></span>
-        <span class="line"><span class="outline">Get picked</span> <span>by AI.</span></span>
-      </h1>
-      <div class="hero-foot">
-        <p>OneWebs is a focused team that helps businesses rank in search, earn trusted links and appear in the answers people now get from AI tools. Clear work, honest reporting.</p>
-        <div class="actions">
-          <a href="#contact" class="btn">Start a project <span class="arr">→</span></a>
-          <a href="#services" class="btn btn-line">Our services</a>
+  <section class="hero" id="home" style="padding-top:50px;">
+    <div class="wrap">
+      <div class="bento">
+        <div class="card hero-main pop">
+          <div>
+            <span class="pill">Web growth for ambitious businesses</span>
+            <h1>Get found on Google. <span class="hl">Get picked</span> by AI.</h1>
+            <p>OneWebs is a friendly team that helps businesses rank in search, earn trusted links and appear in the answers people now get from AI tools.</p>
+          </div>
+          <div class="hero-cta">
+            <a href="#contact" class="btn">Start a project <span class="arr">→</span></a>
+            <a href="#services" class="btn btn-soft">See services</a>
+          </div>
+        </div>
+        <div class="hero-side">
+          <div class="hero-blob pop d1">
+            <span class="big">SEO</span>
+            <small>Fully managed campaigns that rank on Google</small>
+          </div>
+          <div class="card pop d2" style="background:var(--accent-2);border-color:transparent;">
+            <span class="big" style="font-size:2.2rem;font-weight:800;">AI SEO</span>
+            <p style="color:var(--muted);margin-top:6px;">Cited by ChatGPT, Gemini and AI Overviews.</p>
+          </div>
         </div>
       </div>
     </div>
-    <div class="scroll-hint mono"><i></i>Scroll</div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>SEO</span><span>AI SEO</span><span>Link building</span><span>Digital PR</span><span>SEO</span><span>AI SEO</span><span>Link building</span><span>Digital PR</span>
-    </div>
-  </div>
-
   <!-- SERVICES -->
-  <section class="services" id="services">
+  <section id="services">
     <div class="wrap">
-      <div class="sec-label mono reveal"><b>01</b> Services</div>
-      <h2 class="sec-title reveal">Four disciplines. <em>One plan.</em></h2>
-      <p class="sec-lead reveal">Choose one service or combine them. Every piece of work is planned together and reported in plain language each month.</p>
+      <div class="sec-head pop">
+        <div>
+          <span class="pill">Services</span>
+          <h2>Four ways we help you grow.</h2>
+        </div>
+        <p>Choose one service or combine them. Every piece of work is planned together and reported in plain language.</p>
+      </div>
 
-      <div class="svc-list">
-        <article class="svc reveal" id="seo">
-          <div class="svc-no">01</div>
-          <div>
-            <h3>SEO</h3>
-            <p>Fully managed SEO campaigns that help your pages rank on Google.</p>
+      <div class="svc-grid">
+        <article class="card svc pop" id="seo">
+          <div class="svc-top">
+            <div class="svc-ico c-yellow">🔍</div>
           </div>
-          <ul>
-            <li>On-page SEO</li>
-            <li>Technical SEO</li>
-            <li>Keyword research</li>
-            <li>Local SEO</li>
-            <li>Off-page SEO</li>
-            <li>International SEO</li>
-            <li>Enterprise SEO</li>
-            <li>SEO consulting</li>
-            <li>White label SEO</li>
-          </ul>
+          <h3>SEO</h3>
+          <p>Fully managed SEO campaigns that help your pages rank on Google.</p>
+          <div class="chips">
+            <span>On-page SEO</span><span>Technical SEO</span><span>Keyword research</span><span>Local SEO</span><span>Off-page SEO</span><span>International SEO</span><span>Enterprise SEO</span><span>SEO consulting</span><span>White label SEO</span>
+          </div>
         </article>
 
-        <article class="svc reveal" id="ai-seo">
-          <div class="svc-no">02</div>
-          <div>
-            <h3>AI SEO</h3>
-            <p>Get cited by ChatGPT, Gemini and AI Overviews.</p>
+        <article class="card svc pop d1" id="ai-seo">
+          <div class="svc-top">
+            <div class="svc-ico c-green">🤖</div>
           </div>
-          <ul>
-            <li>Listicles</li>
-            <li>AI brand mentions</li>
-            <li>AI visibility audits</li>
-            <li>Keyword research</li>
-          </ul>
+          <h3>AI SEO</h3>
+          <p>Get cited by ChatGPT, Gemini and AI Overviews.</p>
+          <div class="chips">
+            <span>Listicles</span><span>AI brand mentions</span><span>AI visibility audits</span><span>Keyword research</span>
+          </div>
         </article>
 
-        <article class="svc reveal" id="link-building">
-          <div class="svc-no">03</div>
-          <div>
-            <h3>Link Building</h3>
-            <p>Manual, editorial link building from trusted websites.</p>
+        <article class="card svc pop" id="link-building">
+          <div class="svc-top">
+            <div class="svc-ico c-pink">🔗</div>
           </div>
-          <ul>
-            <li>Thought leadership</li>
-            <li>Niche edits and link insertions</li>
-            <li>Broken link building</li>
-            <li>Data-driven link building</li>
-            <li>Competitor link building</li>
-            <li>Listicle link building</li>
-            <li>Link reclamation</li>
-            <li>Skyscraper link building</li>
-            <li>White label link building</li>
-          </ul>
+          <h3>Link Building</h3>
+          <p>Manual, editorial link building from trusted websites.</p>
+          <div class="chips">
+            <span>Thought leadership</span><span>Niche edits and link insertions</span><span>Broken link building</span><span>Data-driven link building</span><span>Competitor link building</span><span>Listicle link building</span><span>Link reclamation</span><span>Skyscraper link building</span><span>White label link building</span>
+          </div>
         </article>
 
-        <article class="svc reveal" id="digital-pr">
-          <div class="svc-no">04</div>
-          <div>
-            <h3>Digital PR</h3>
-            <p>Exceptional media coverage that puts your brand in front of new people.</p>
+        <article class="card svc pop d1" id="digital-pr">
+          <div class="svc-top">
+            <div class="svc-ico c-blue">📰</div>
           </div>
-          <ul>
-            <li>Data-led campaigns</li>
-            <li>Expert thought leadership</li>
-            <li>Listicles</li>
-            <li>AI brand mentions</li>
-          </ul>
+          <h3>Digital PR</h3>
+          <p>Exceptional media coverage that puts your brand in front of new people.</p>
+          <div class="chips">
+            <span>Data-led campaigns</span><span>Expert thought leadership</span><span>Listicles</span><span>AI brand mentions</span>
+          </div>
         </article>
       </div>
     </div>
@@ -621,96 +588,122 @@
 
   <!-- INDUSTRIES -->
   <section id="industries">
-    <div class="wrap ind-wrap">
-      <div class="ind-side reveal">
-        <div class="sec-label mono"><b>02</b> Industries</div>
-        <h2 class="sec-title" style="font-size:clamp(2rem,3.6vw,3rem)">Sectors we <em>know well.</em></h2>
+    <div class="wrap">
+      <div class="sec-head pop">
+        <div>
+          <span class="pill">Industries</span>
+          <h2>Sectors we work in.</h2>
+        </div>
         <p>Every industry has its own search habits and competitors. We tailor each campaign to the market it serves.</p>
-        <div class="ind-count">24<small>Industries served</small></div>
       </div>
-      <div class="ind-grid reveal d1">
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-card"/></svg></span><span>Fintech</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-cloud"/></svg></span><span>SaaS</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-coin"/></svg></span><span>Crypto and forex</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-chart"/></svg></span><span>Finance and investing</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-shield"/></svg></span><span>Insurance</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-people"/></svg></span><span>HR and recruitment</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-globe"/></svg></span><span>EOR</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-heart"/></svg></span><span>Wedding</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-dice"/></svg></span><span>Casino and Gambling</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-ball"/></svg></span><span>Sports and Betting</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-scale"/></svg></span><span>Law firms and legal</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-bag"/></svg></span><span>eCommerce</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-plus"/></svg></span><span>Health and medical</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-house"/></svg></span><span>Real estate</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-chat"/></svg></span><span>Consulting</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-store"/></svg></span><span>Retail and hospitality</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-plane"/></svg></span><span>Travel</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-car"/></svg></span><span>Automotive</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-building"/></svg></span><span>Public sector</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-pad"/></svg></span><span>iGaming</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-wrench"/></svg></span><span>Home Improvement</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-star"/></svg></span><span>Lifestyle</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-cutlery"/></svg></span><span>Food</span></div>
-        <div class="ind"><span class="ind-ico"><svg><use href="#i-book"/></svg></span><span>Education</span></div>
+      <div class="ind-grid">
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-card"/></svg></span>Fintech</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-cloud"/></svg></span>SaaS</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-coin"/></svg></span>Crypto and forex</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-chart"/></svg></span>Finance and investing</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-shield"/></svg></span>Insurance</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-people"/></svg></span>HR and recruitment</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-globe"/></svg></span>EOR</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-heart"/></svg></span>Wedding</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-dice"/></svg></span>Casino and Gambling</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-ball"/></svg></span>Sports and Betting</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-scale"/></svg></span>Law firms and legal</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-bag"/></svg></span>eCommerce</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-plus"/></svg></span>Health and medical</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-house"/></svg></span>Real estate</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-chat"/></svg></span>Consulting</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-store"/></svg></span>Retail and hospitality</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-plane"/></svg></span>Travel</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-car"/></svg></span>Automotive</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-building"/></svg></span>Public sector</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-pad"/></svg></span>iGaming</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-wrench"/></svg></span>Home Improvement</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-star"/></svg></span>Lifestyle</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-cutlery"/></svg></span>Food</div>
+        <div class="ind pop"><span class="ind-ico"><svg><use href="#i-book"/></svg></span>Education</div>
       </div>
     </div>
   </section>
 
   <!-- APPROACH -->
-  <section class="approach" id="approach">
+  <section id="approach">
     <div class="wrap">
-      <div class="sec-label mono reveal"><b>03</b> Approach</div>
-      <h2 class="sec-title reveal">A simple process <em>you can follow.</em></h2>
+      <div class="sec-head pop">
+        <div>
+          <span class="pill">How we work</span>
+          <h2>A simple process you can follow.</h2>
+        </div>
+        <p>No confusing jargon. Just a clear plan, steady progress and reports you can actually read.</p>
+      </div>
       <div class="steps">
-        <div class="step reveal">
-          <div class="step-n">STEP 01</div>
+        <div class="card step pop">
+          <div class="step-num">1</div>
           <h3>Plan and audit</h3>
           <p>We review your website and agree on goals, so we know exactly where to start.</p>
+          <div class="progress"><span style="--w:33%"></span></div>
         </div>
-        <div class="step reveal d1">
-          <div class="step-n">STEP 02</div>
+        <div class="card step pop d1">
+          <div class="step-num">2</div>
           <h3>Build and grow</h3>
           <p>We optimise, write and promote your website to bring in better visitors.</p>
+          <div class="progress"><span style="--w:66%"></span></div>
         </div>
-        <div class="step reveal d2">
-          <div class="step-n">STEP 03</div>
+        <div class="card step pop d2">
+          <div class="step-num">3</div>
           <h3>Track and improve</h3>
           <p>You receive a monthly report, and we keep doubling down on what works.</p>
+          <div class="progress"><span style="--w:100%"></span></div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ABOUT -->
-  <section class="about" id="about">
+  <section id="about">
     <div class="wrap about-grid">
-      <div>
-        <div class="sec-label mono reveal"><b>04</b> About</div>
-        <p class="big-quote reveal">Small team. Clear thinking. <em>Real results.</em></p>
-      </div>
-      <div class="about-side reveal d1">
-        <p>OneWebs was founded by <strong>Majid Ishfaq</strong> with one goal: make serious online marketing understandable and worth the investment.</p>
+      <div class="card about-main pop">
+        <span class="pill" style="background:rgba(255,255,255,.18);border-color:transparent;color:inherit;">About OneWebs</span>
+        <h2 style="margin-top:14px;">Small team. Clear thinking. Real results.</h2>
         <p>We believe every business deserves a website that works hard and earns its place in search. So we keep our work transparent, our communication direct and our promises small enough to keep.</p>
-        <div class="sign">— Majid Ishfaq, Founder</div>
+      </div>
+      <div class="about-side">
+        <div class="card pop d1">
+          <p>OneWebs was founded by <strong>Majid Ishfaq</strong> with one goal: make serious online marketing understandable and worth the investment.</p>
+          <div class="who">
+            <div class="avatar">MI</div>
+            <div><strong>Majid Ishfaq</strong><br><span style="color:var(--muted);font-size:.9rem;">Founder</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
-  <section class="contact" id="contact">
+  <section id="contact">
     <div class="wrap contact-grid">
-      <div>
-        <div class="sec-label mono reveal"><b>05</b> Contact</div>
-        <h2 class="contact-big reveal">Let's talk.</h2>
-        <div class="contact-meta reveal d1">
-          <div><span>Email</span><a href="mailto:onewebsltd@gmail.com">onewebsltd@gmail.com</a></div>
-          <div><span>Phone</span><a href="tel:+3720628315">+372-062-8315</a></div>
-          <div><span>Reply time</span><span style="color:var(--text)">Within 1 working day</span></div>
+      <div class="contact-info">
+        <div class="card pop">
+          <span class="pill">Contact</span>
+          <h2 style="font-size:2.3rem;">Let's talk about your website.</h2>
+          <p style="color:var(--muted);margin-top:12px;">Send a few details and we will reply within one working day.</p>
+        </div>
+        <div class="card pop d1">
+          <div class="info-row" style="margin-bottom:18px;">
+            <span class="ico"><svg width="20" height="20" style="color:var(--text)"><use href="#i-mail"/></svg></span>
+            <div><small>Email</small><a href="mailto:onewebsltd@gmail.com">onewebsltd@gmail.com</a></div>
+          </div>
+          <div class="info-row" style="margin-bottom:18px;">
+            <span class="ico"><svg width="20" height="20" style="color:var(--text)"><use href="#i-phone"/></svg></span>
+            <div><small>Phone</small><a href="tel:+3720628315">+372-062-8315</a></div>
+          </div>
+          <div class="info-row">
+            <span class="ico"><svg width="20" height="20" style="color:var(--text)"><use href="#i-clock"/></svg></span>
+            <div><small>Reply time</small><strong>Within 1 working day</strong></div>
+          </div>
         </div>
       </div>
 
-      <form class="enquiry reveal d2" id="enquiry" novalidate>
+      <form class="card enquiry pop d2" id="enquiry" novalidate>
         <div class="field" id="f-name">
           <label for="name">Full name <span class="req">*</span></label>
           <input id="name" type="text" autocomplete="name" placeholder="Your name">
@@ -792,30 +785,38 @@
   </section>
 
   <footer>
-    <div class="wrap foot">
-      <a href="#home" class="logo">
-        <svg class="logo-mark" viewBox="0 0 30 30" width="22" height="22" aria-hidden="true">
-          <rect x="3" y="16" width="6" height="11" fill="#D4FF3A"/>
-          <rect x="12" y="9" width="6" height="18" fill="#D4FF3A"/>
-          <rect x="21" y="3" width="6" height="24" fill="#D4FF3A"/>
-        </svg>
-        <span class="logo-text" style="font-size:1rem">One<span>Webs</span></span>
-      </a>
-      <nav>
-        <a href="#services">Services</a>
-        <a href="#industries">Industries</a>
-        <a href="#approach">Approach</a>
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <span>© 2026 OneWebs. All rights reserved.</span>
+    <div class="wrap">
+      <div class="foot">
+        <a href="#home" class="logo" style="font-size:1rem;">
+          <span class="logo-mark" style="width:28px;height:28px;border-radius:8px;">
+            <svg viewBox="0 0 24 24" fill="none" style="width:16px;height:16px;" aria-hidden="true">
+              <path d="M4 16c0-4 3-7 8-7s8 3 8 7" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="12" cy="16" r="2.4" fill="#FFE7A8"/>
+            </svg>
+          </span>
+          OneWebs
+        </a>
+        <nav>
+          <a href="#services">Services</a>
+          <a href="#industries">Industries</a>
+          <a href="#approach">How we work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <span>© 2026 OneWebs. All rights reserved.</span>
+      </div>
     </div>
   </footer>
 
   <script>
-    // Header background on scroll
-    const header = document.querySelector('header');
-    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 20));
+    // Theme toggle (saved in localStorage)
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('ow-theme', next); } catch (e) {}
+    });
 
     // Mobile menu
     const toggle = document.getElementById('toggle');
@@ -838,8 +839,8 @@
           io.unobserve(e.target);
         }
       });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.pop').forEach(el => io.observe(el));
 
     // Contact form validation
     const form = document.getElementById('enquiry');
